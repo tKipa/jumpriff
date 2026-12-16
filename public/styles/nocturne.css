@@ -299,3 +299,119 @@ html.nocturne{--jump-base:#161329;--jump-secondary:#d8cdf5;--jump-accent:#9b71f2
 
 /* Display the exact supplied transparent j with more luminance on the dark surface. */
 .nocturne :is(.brand,.studioSite .brand)>img{filter:none}
+
+/* JUMPRIFF — PURPLE & GOLD 70:20:10 */
+
+html.nocturne {
+    --jump-base: #161329;
+    --jump-surface: #352352;
+    --jump-accent: #F4CE45;
+    --jump-secondary: #D8CDF5;
+    --jump-accent-ink: #161329;
+
+    --paper: #161329;
+    --panel: #352352;
+    --soft: #352352;
+    --accent: #F4CE45;
+    --violet: #F4CE45;
+}
+
+/* Primary background */
+
+.nocturne,
+.nocturne body,
+.nocturne body:has(.linkedRings) {
+    background-color: #161329;
+}
+
+.nocturne :is(header, .studioSite header) {
+    background: #161329F2;
+}
+
+/* Secondary purple surfaces */
+
+.nocturne .visionPanel,
+.nocturne .contactBox,
+.nocturne .drawer > div,
+.nocturne .labSymbol,
+.nocturne .initials,
+.nocturne .band {
+    background: #352352;
+}
+
+.nocturne body:has(.linkedRings) .band {
+    background: #352352CC;
+}
+
+.nocturne body:has(.linkedRings) :is(.wash, .tint) {
+    background: #35235255;
+}
+
+/* Hero background */
+
+.nocturne .opening,
+.nocturne body:has(.linkedRings) .opening {
+    background: linear-gradient(
+        113deg,
+        #161329AD,
+        #16132970,
+        #35235266
+    );
+}
+
+/* Gold buttons */
+
+.nocturne .btn:not(.outline),
+.nocturne .studioSite .btn:not(.outline) {
+    background: #F4CE45;
+    color: #161329;
+}
+
+.nocturne .btn:not(.outline):hover,
+.nocturne .studioSite .btn:not(.outline):hover {
+    background: #FFE17A;
+    color: #161329;
+}
+
+/* Outline buttons */
+
+.nocturne .btn.outline,
+.nocturne .studioSite .btn.outline {
+    border-color: #F4CE4580;
+    color: #F4CE45;
+    background: transparent;
+}
+
+/* Gold headings and highlights */
+
+.nocturne .opening h1 span {
+    background: none;
+    color: #F4CE45;
+}
+
+.nocturne :is(.eyebrow, .pixel, .label, .motionBrowse) {
+    color: #F4CE45;
+}
+
+/* Navigation accents */
+
+.nocturne .topnav a:after,
+.nocturne header nav a:after {
+    background: #F4CE45;
+}
+
+.nocturne header nav a:hover,
+.nocturne header nav a[aria-current] {
+    color: #F4CE45;
+}
+
+/* Active controls */
+
+.nocturne .labTabs button[aria-pressed=true]:before {
+    background: #F4CE45;
+    border-color: #F4CE45;
+}
+
+.nocturne :is(a, button, summary):focus-visible {
+    outline-color: #F4CE45;
+}
