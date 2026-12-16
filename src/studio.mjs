@@ -50,6 +50,5 @@ export function studioPage({c,e,esc,logo,contacts,form,team,preview,stories,news
  </div></main>
  <footer><div class="wrap"><div class="footTop">${pageLogo}<div class="footNav">${nav}</div></div>
  <div class="bottom">${preview?`<div class="policies">${legal}</div>`:`<div class="footNav">${legal}${link('/careers',c.pages['/careers'][0])}${c.resources.filter(r=>r.published&&r.access==='public').map(r=>link(r.file,r.name)).join('')}</div>`}
- <div class="direct">${contacts}</div></div>
- <div class="fine"><span>© ${Math.max(2026,new Date().getFullYear())} ${esc(co.name)}</span><span>${e(l.risk)}</span></div></div></footer></div>`
+<div class="direct">${contacts}<a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="/assets/cloudflare.png" alt="Protected by Cloudflare" loading="lazy" style="width:130px;height:auto;margin-top:12px;display:block;"></a></div></div> <div class="fine"><span>© ${Math.max(2026,new Date().getFullYear())} ${esc(co.name)}</span><span>${e(l.risk)}</span></div></div></footer></div>`
 }
