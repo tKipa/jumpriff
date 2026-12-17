@@ -151,7 +151,7 @@ export const seed = {
       "body": "",
       "cover": "",
       "logo": "/PUMP.png",
-      "demo": "",
+      "demo": "https://pump.jumpriff.info",
       "sheet": "",
       "seoTitle": "",
       "screens": [],
