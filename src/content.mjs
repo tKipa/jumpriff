@@ -163,7 +163,7 @@ export const seed = {
         ],
         [
           "RTP",
-          "97.0% target (configurable per operator)"
+          "97.0% target"
         ],
         [
           "Volatility",
@@ -175,11 +175,11 @@ export const seed = {
         ],
         [
           "Max Bet",
-          "$100.00 (configurable)"
+          "$100.00"
         ],
         [
           "Max Win",
-          "$100,000 (configurable cap)"
+          "$100,000"
         ]
       ]
     }
