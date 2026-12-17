@@ -147,8 +147,8 @@ export const seed = {
       "category": "",
       "status": "",
       "tagline": "",
-      "description": "",
-      "body": "",
+      "description": "PUMP is a fast-paced multiplayer crash game built around real-time market tension and split-second decisions. Before a round starts, players place their stake (with support for up to two independent bets or auto-bet presets). Once the round goes live, the market moves in real time from 1.00x upward as the round unfolds.",
+      "body": "The current play-money demo allows one betting direction per round.",
       "cover": "",
       "logo": "/PUMP.png",
       "demo": "https://pump.jumpriff.info",
@@ -159,27 +159,27 @@ export const seed = {
       "specs": [
         [
           "Game Type",
-          ""
+          "Multiplayer Crash / Instant Win"
         ],
         [
           "RTP",
-          ""
+          "97.0% target (configurable per operator)"
         ],
         [
           "Volatility",
-          ""
+          "High (Player-Controlled)"
         ],
         [
           "Min Bet",
-          ""
+          "$0.10 (or currency equivalent)"
         ],
         [
           "Max Bet",
-          ""
+          "$100.00 (configurable)"
         ],
         [
           "Max Win",
-          ""
+          "$100,000 (configurable cap)"
         ]
       ]
     }
