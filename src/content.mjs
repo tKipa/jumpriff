@@ -104,7 +104,7 @@ export const seed = {
       "category": "",
       "status": "",
       "tagline": "",
-      "description": "",
+      "description": "Each round lets you choose your preferred risk level (Low, Medium, or High), adjusting both the step multiplier progression and the underlying volatility. As you break past milestone discs (TIER 2, TIER 3, and beyond), the multiplier steps accelerate, creating constant tension between cashing out your secured winnings or smashing one more disc before the round busts.",
       "body": "",
       "cover": "",
       "logo": "/SMASHER.png",
@@ -116,27 +116,27 @@ export const seed = {
       "specs": [
         [
           "Game Type",
-          ""
+          "Instant / Step-Crash Game"
         ],
         [
           "RTP",
-          ""
+          "97.00% (3.00% House Edge)"
         ],
         [
           "Volatility",
-          ""
+          "Adjustable (Low / Medium / High)"
         ],
         [
           "Min Bet",
-          ""
+          "$0.10"
         ],
         [
           "Max Bet",
-          ""
+          "$1,000.00"
         ],
         [
           "Max Win",
-          ""
+          "$50,000.00"
         ]
       ]
     },
