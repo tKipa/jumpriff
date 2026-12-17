@@ -417,3 +417,11 @@ html.nocturne {
 }
 
 
+
+/* PUMP detail: keep the demo action aligned with the game name. */
+.gameTitle > div { min-width: 0; }
+.gameTitleLine { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(.65rem, 2vw, 1.6rem); }
+.nocturne .gameTitleLine .gameDemoButton { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; background: #F4CE45; color: #161329; border-color: transparent; min-height: 2.9rem; padding: .8rem 1.35rem; }
+.nocturne .gameTitleLine .gameDemoButton:hover { background: #FFE17A; color: #161329; }
+.gameSpecNote { color: #D8CDF5; font-size: .88rem; line-height: 1.5; margin: 0 0 1rem; }
+@media(max-width:600px) { .gameTitleLine { gap: .6rem; } .nocturne .gameTitleLine .gameDemoButton { font-size: .84rem; padding: .62rem .95rem; min-height: 2.6rem; } }
