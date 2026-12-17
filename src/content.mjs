@@ -171,15 +171,15 @@ export const seed = {
         ],
         [
           "Min Bet",
-          "$0.10 (or currency equivalent)"
+          "0.10"
         ],
         [
           "Max Bet",
-          "$100.00"
+          "100.00"
         ],
         [
           "Max Win",
-          "$100,000"
+          "100,000 GEL"
         ]
       ]
     }
