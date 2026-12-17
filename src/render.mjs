@@ -76,15 +76,16 @@ export function render(input,route,origin,query=new URLSearchParams(),preview=fa
  const detail=g=>{
    const next=games[(games.indexOf(g)+1)%games.length]
    const back=preview?'#games':esc(url('/games'))
-   const downloads=g.demo||g.sheet?actions(g.demo?btn(g.demo,l.openDemo):'',g.sheet?link(g.sheet,l.sheet,'line'):''):''
+   const pumpDemo=g.slug==='pump'&&g.demo
+   const downloads=(!pumpDemo&&g.demo)||g.sheet?actions(!pumpDemo&&g.demo?btn(g.demo,l.openDemo):'',g.sheet?link(g.sheet,l.sheet,'line'):''):''
    const gallery=g.screens.length?`<div class="gameGallery"><h2>${e(l.screens)}</h2><div class="shots">${g.screens.map(s=>`<figure><a href="${esc(s.image)}">${img(s.image,s.caption)}</a><figcaption>${e(s.caption)}</figcaption></figure>`).join('')}</div></div>`:''
    return `<section class="gameDetail"><div class="wrap">
      <div class="gamePaths"><a href="${back}"><span aria-hidden="true">←</span> ${e(l.all)}</a>
       ${next!==g?`<a href="${gamePath(next)}">${esc(next.name)} <span aria-hidden="true">→</span></a>`:''}</div>
-     <div class="gameTitle">${img(g.logo||g.cover,'','','eager')}<div><h1>${esc(g.name)}</h1>${g.tagline?`<p>${e(g.tagline)}</p>`:''}</div></div>
+     <div class="gameTitle">${img(g.logo||g.cover,'','','eager')}<div>${pumpDemo?`<div class="gameTitleLine"><h1>${esc(g.name)}</h1><a class="btn gameDemoButton" href="${esc(url(g.demo))}" target="_blank" rel="noopener noreferrer">Play Demo <span aria-hidden="true">↗</span></a></div>`:`<h1>${esc(g.name)}</h1>`}${g.tagline?`<p>${e(g.tagline)}</p>`:''}</div></div>
      <div class="gameSheet">
        <div class="gameDescription"><h2>${e(l.round)}</h2><div class="descriptionText">${[g.description,g.body].filter(Boolean).map(t=>`<p>${e(t)}</p>`).join('')}${g.rules.length?rows(g.rules):''}</div></div>
-       <div class="gameSpecs"><h2>${e(l.specs)}</h2>${rows(g.specs)}</div>
+       <div class="gameSpecs"><h2>${e(l.specs)}</h2>${g.slug==='pump'?'<p class="gameSpecNote">Target product specifications; subject to validation. The playable demo has separate limits ($1–$500 per bet; $50,000 maximum payout).</p>':''}${rows(g.specs)}</div>
      </div>${downloads}${gallery}
    </div></section>`
  }
