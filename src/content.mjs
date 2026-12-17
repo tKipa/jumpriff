@@ -108,7 +108,7 @@ export const seed = {
       "body": "",
       "cover": "",
       "logo": "/SMASHER.png",
-      "demo": "",
+      "demo": "https://smasher.jumpriff.info",
       "sheet": "",
       "seoTitle": "",
       "screens": [],
