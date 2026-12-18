@@ -19,7 +19,7 @@ test('local linked files exist',()=>{for(const m of html.matchAll(/(?:src|href)=
 test('SEO and catalogue are generated for the canonical homepage',()=>{
  assert.match(html,/<title>JUMPRIFF — Independent iGaming Studio in Tbilisi<\/title>/);
  assert.match(html,/rel="canonical" href="https:\/\/jumpriff\.info\/"/);
- assert.match(html,/Original games/);
+ assert.match(html,/<h1>The future<br><em>of play\.<\/em><\/h1>/);
  assert.match(html,/name="robots" content="index,follow,max-image-preview:large"/);
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
  assert.deepEqual(graph.map(x=>x['@type']),['Organization','WebSite']);
