@@ -65,8 +65,8 @@ export function showcase(c) {
   <div class="art">${lineup.map(portrait).join('')}</div>
   <div class="wrap opening">
     <div class="lead">${label('Independent iGaming studio')}
-    <h1>Original games.<br>Built in <em>Tbilisi.</em></h1>
-    <p>We make multiplayer crash and instant games for operators and aggregators worldwide.</p>
+    <h1>The future<br><em>of play.</em></h1>
+    <p>We are building a new iGaming ecosystem where original games, innovative technology and connected player experiences come together.</p>
     <div class="actions"><a class="btn" href="#games">Explore games ${arrow('down')}</a><a href="#partners">Partner with us ${arrow()}</a></div>
     </div>
     <div class="controls"><div class="switch">
