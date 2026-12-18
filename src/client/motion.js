@@ -45,6 +45,21 @@ export function motionEdition(){
   field.addEventListener('pointerup',e=>{start=null;if(e.pointerType!=='mouse')reset()},{passive:true});field.addEventListener('pointerleave',reset);field.addEventListener('pointercancel',()=>{start=null;reset()});field.addEventListener('click',e=>{if(suppress&&e.detail!==0){e.preventDefault();suppress=false}},true)
  }
  document.querySelectorAll('.motionBrowse').forEach(b=>b.addEventListener('click',()=>b.closest('.gameIndex').querySelector('.catalogueListMotion').scrollIntoView({behavior:paused?'instant':'smooth',block:'start'})))
+ // Lightweight scroll-driven pixel wave, isolated behind the home content.
+ const home=document.querySelector('.homeSections');
+ if(home){
+  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
+  Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'0'});
+  const layer=document.createElement('div');Object.assign(layer.style,{position:'sticky',top:'0',height:'100vh',marginBottom:'-100vh',pointerEvents:'none',zIndex:'0'});layer.append(canvas);home.prepend(layer);
+  const ctx=canvas.getContext('2d');let frame=0,last=0;
+  function paint(t){frame=0;if(paused||document.hidden||!ctx)return;
+   if(t-last>45){last=t;const w=layer.clientWidth,h=layer.clientHeight;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}ctx.clearRect(0,0,w,h);
+   const step=w<760?36:27,scroll=window.scrollY,phase=t*.00065+scroll*.004;
+   for(let x=0;x<w;x+=step){const wave=h*(.48+.19*Math.sin(x/w*6+phase));for(let y=0;y<h;y+=step){const d=Math.abs(y-wave);if(d>h*.23)continue;const n=number(x+1,y+1);if(n>.38)continue;const blend=(1+Math.sin(x/w*5+phase+y/h*2))/2;const alpha=(1-d/(h*.23))*(.08+n*.42);ctx.fillStyle='rgba('+Math.round(132+123*blend)+','+Math.round(75+180*blend)+',255,'+alpha+')';const size=3+n*14;ctx.fillRect(x+Math.sin(phase+n*8)*9,y+Math.cos(phase+n*9)*8,size,size)}}
+   }frame=requestAnimationFrame(paint)}
+  function start(){if(!frame&&!paused&&!document.hidden)frame=requestAnimationFrame(paint);else if(paused&&ctx)ctx.clearRect(0,0,canvas.width,canvas.height)}
+  watchMedia(media,start);document.addEventListener('visibilitychange',start);start();
+ }
  // Split only heading text nodes; preserve line breaks, gradient spans and original accessible text.
  const titles=[...document.querySelectorAll('.opening h1,.catalogueCopy h1,.gameTitle h1')]
  for(const title of titles){let index=0;const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const node of nodes){const frag=document.createDocumentFragment();for(const token of node.textContent.split(/(\s+)/)){if(!token)continue;if(/^\s+$/.test(token)){frag.append(token);continue}const clip=document.createElement('span'),word=document.createElement('span');clip.className='motionWordClip';word.className='motionWord';word.style.setProperty('--word',String(index++));word.textContent=token;clip.append(word);frag.append(clip)}node.replaceWith(frag)}}
