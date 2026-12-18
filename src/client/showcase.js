@@ -109,3 +109,24 @@ if ('IntersectionObserver' in window) {
   observer.observe(lab)
 }
 
+
+/* Lightweight, one-time text reveals; preserve original markup and accessibility. */
+if ('IntersectionObserver' in window && !reduced.matches && Element.prototype.animate) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      reveal.unobserve(entry.target)
+      if (reduced.matches) continue
+      entry.target.animate([
+        {opacity:0, translate:'0 18px'},
+        {opacity:1, translate:'0 0'}
+      ], {duration:650, delay: Number(entry.target.dataset.revealDelay || 0),
+          easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'})
+    }
+  }, {threshold:0.08})
+  for (const el of all('main h1, main h2, main h3, main p, #landing h1, #landing h2, #landing h3, #landing p, .product h1, .product h2, .product p')) {
+    if (el.closest('form, nav')) continue
+    el.dataset.revealDelay = el.tagName === 'P' ? '110' : '0'
+    reveal.observe(el)
+  }
+}
