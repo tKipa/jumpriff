@@ -1,4 +1,5 @@
 
+import { diagram } from './diagrams.mjs'
 import { lineup } from './lineup.mjs'
 const arrow = (direction='up') => `<svg aria-hidden="true" class="arrow ${direction}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`
 const logo = `<a class="brand" href="#home" aria-label="JUMPRIFF home"><img width="54" height="54" src="./assets/jumpriff-menu.png" alt=""><img width="114" height="30" src="./assets/jumpriff-wordmark.png" alt=""></a>`
@@ -14,7 +15,7 @@ const feature = (g,i) => `<div class="feature" ${i?'hidden':''}>
 const card = g => `<article style="--tone:${g.color}">
   <a class="poster" href="#game-${g.id}" aria-label="${g.title} details">
     <img src="./assets/${g.id}-key.jpg" width="1672" height="941" alt="" loading="lazy">
-    <h3>${g.title}</h3>
+    ${diagram(g.id)}<h3>${g.title}</h3>
   </a>
   <div class="meta">${g.type}</div>
   <p>${g.intro}</p>
@@ -87,9 +88,9 @@ export function showcase(c) {
   <div id="team">${label('Founders')}${c.team.filter(t=>t.published).map(t=>`<div><strong>${t.name}</strong><span>${t.role}</span></div>`).join('')}</div>
 </div></section>
 <section id="technology" class="block wrap lab">
-  <div>${label('Game design')}<h2>Inside a round<em>.</em></h2><p>See how the same decision changes from game to game.</p>
+  <div>${label('Game design')}<h2>Inside a round<em>.</em></h2><p>A falling ball, a moving chart or a sweeping needle. Each game gives you a different cue for when to cash out.</p>
   <div class="tabs">${lineup.map((g,i)=>`<button aria-pressed="${!i}" data-lab="${i}">${g.title}</button>`).join('')}</div></div>
-  <div aria-live="polite">${lineup.map((g,i)=>`<div class="sample" ${i?'hidden':''} style="--tone:${g.color}"><span>${g.type}</span><h3>${['One more disc?','Which side of the market?','Has the needle reached it?'][i]}</h3><p>${g.story}</p>${demo(g,'text')}</div>`).join('')}</div>
+  <div aria-live="polite">${lineup.map((g,i)=>`<div class="sample" ${i?'hidden':''} style="--tone:${g.color}">${diagram(g.id)}<span>${g.type}</span><h3>${['One more disc?','Which side of the market?','Has the needle reached it?'][i]}</h3><p>${g.intro}</p>${demo(g,'text')}</div>`).join('')}</div>
 </section>
 <section id="partners"><div class="wrap block partner">
   <div>${label('Partnerships')}<h2>Work with us<em>.</em></h2>

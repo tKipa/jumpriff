@@ -228,3 +228,36 @@ dt{color:var(--soft)}dd{text-align:right}
  .poster:hover img{transform:none}
 }
 
+/* The line drawings play once on entry or selection. */
+.diagram{width:100%;height:auto;display:block;color:var(--tone);filter:drop-shadow(0 0 9px color-mix(in srgb,currentColor 34%,transparent))}
+.sample .diagram{max-width:360px;margin:0 auto 28px}
+.poster .diagram{position:absolute;width:84%;left:8%;top:8%;z-index:1;opacity:0;transition:opacity .35s}
+.poster img{transition:opacity .35s,transform .7s}
+.poster:is(:hover,:focus-visible) img{opacity:.12}
+.poster:is(:hover,:focus-visible) .diagram{opacity:1}
+@media(max-width:760px){
+  .poster .diagram{width:70%;left:15%;top:5%}
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.poster:hover,.poster:focus-visible,.lab.visible .sample:not([hidden])) .market path{stroke-dasharray:1;animation:trace 2.4s ease-in-out both}
+  :is(.poster:hover,.poster:focus-visible,.lab.visible .sample:not([hidden])) .needle{transform-origin:180px 151px;animation:sweep 2.8s ease-in-out both}
+  :is(.poster:hover,.poster:focus-visible,.lab.visible .sample:not([hidden])) .ball{animation:drop 1.65s both}
+  :is(.poster:hover,.poster:focus-visible,.lab.visible .sample:not([hidden])) .disc{animation:crack 1.65s both}
+  :is(.poster:hover,.poster:focus-visible,.lab.visible .sample:not([hidden])) .burst{transform-origin:180px 85px;animation:shards 1.65s both}
+}
+.burst{opacity:0}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sweep{0%,12%{transform:rotate(0deg)}37%{transform:rotate(34deg)}63%{transform:rotate(22deg)}100%{transform:rotate(59deg)}}
+@keyframes drop{
+  0%,16%{transform:translateY(0);animation-timing-function:ease-in}
+  44%{transform:translateY(37px);animation-timing-function:linear}
+  62%{transform:translateY(74px);animation-timing-function:ease-out}
+  79%{transform:translateY(56px);animation-timing-function:ease-in}
+  100%{transform:translateY(74px)}
+}
+@keyframes crack{0%,44%{opacity:1}50%,100%{opacity:0}}
+@keyframes shards{0%,43%{opacity:0;transform:scale(.36)}49%{opacity:1}85%,100%{opacity:0;transform:scale(1.5) translateY(13px)}}
+@media(max-width:760px){
+  .art:after{background:linear-gradient(#100c20,#100c20a8 16%,transparent 31%,transparent 57%,#0d0b18dc 93%,#0d0b18)}
+}
+

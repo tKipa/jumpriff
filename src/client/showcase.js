@@ -99,3 +99,13 @@ one('#copy').onclick=async()=>{
 }
 form.oninput=()=>{status.textContent=''}
 
+if ('IntersectionObserver' in window) {
+  const lab = one('.lab')
+  const observer = new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) return
+    lab.classList.add('visible')
+    observer.disconnect()
+  },{threshold:0.22})
+  observer.observe(lab)
+}
+
